@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplashJoy - Innovation Contest Dashboard</title>
+    <style>
+        /* --- Google Fonts --- */
+        @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@300;400;600&display=swap');
+        
+        /* --- Font Awesome for Icons --- */
+        /* This is a CDN link, so you need an internet connection for icons to show */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
+
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #00c6ff;
+            --secondary-color: #ff6b81;
+            --accent-color: #f9d423;
+            --text-color: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --card-border: rgba(255, 255, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background: linear-gradient(45deg, #00c6ff, #0072ff, #f9d423, #ff6b81);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Animated Gradient Background --- */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Animated Bubbles Background --- */
+        .bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-duration: 8s; animation-delay: 0s; }
+        .bubble:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-duration: 5s; animation-delay: 1s; }
+        .bubble:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 7s; animation-delay: 2s; }
+        .bubble:nth-child(4) { left: 50%; width: 80px; height: 80px; animation-duration: 11s; animation-delay: 0s; }
+        .bubble:nth-child(5) { left: 65%; width: 35px; height: 35px; animation-duration: 6s; animation-delay: 1s; }
+        .bubble:nth-child(6) { left: 75%; width: 45px; height: 45px; animation-duration: 8s; animation-delay: 3s; }
+        .bubble:nth-child(7) { left: 90%; width: 60px; height: 60px; animation-duration: 12s; animation-delay: 2s; }
+        .bubble:nth-child(8) { left: 55%; width: 25px; height: 25px; animation-duration: 6s; animation-delay: 4s; }
+        .bubble:nth-child(9) { left: 25%; width: 15px; height: 15px; animation-duration: 9s; animation-delay: 5s; }
+        .bubble:nth-child(10) { left: 85%; width: 40px; height: 40px; animation-duration: 10s; animation-delay: 1s; }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateX(20px);
+            }
+            100% {
+                transform: translateY(-1080px) translateX(-20px);
+                opacity: 0;
+            }
+        }
+        
+        /* --- Main Dashboard Container --- */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-title {
+            font-family: 'Bungee', cursive;
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--accent-color), #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            margin-bottom: 0;
+            line-height: 1;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-color);
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        /* --- Image Gallery --- */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .image-placeholder {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid var(--card-border);
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .image-placeholder:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* --- Main Grid for Content Cards --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        /* --- Glassmorphism Card Style --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.3);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .card-header .icon {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .card p, .card ul {
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .card ul li {
+            padding-left: 1.5em;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            font-size: 1.2em;
+        }
+        .card hr {
+            border: 0;
+            height: 1px;
+            background: var(--card-border);
+            margin: 20px 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 60px;
+            padding: 30px;
+            text-align: center;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        footer p {
+            margin: 5px 0;
+            font-weight: 300;
+        }
+        footer strong {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        
+        /* --- Scroll Animation Classes --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 4rem;
+            }
+            .tagline {
+                font-size: 1.4rem;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubbles-container">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="reveal">
+            <h1 class="main-title">SplashJoy</h1>
+            <p class="tagline">You beat all germs!</p>
+        </header>
+
+        <section class="image-gallery">
+            <div class="image-placeholder reveal" style="transition-delay: 0.1s;">
+                <img src="1.png" alt="Happy child playing with foam in the bath">
+            </div>
+            <div class="image-placeholder reveal" style="transition-delay: 0.2s;">
+                <img src="2.png" alt="A parent and child laughing during bath time">
+            </div>
+            <div class="image-placeholder reveal" style="transition-delay: 0.3s;">
+                <img src="3.png" alt="The SplashJoy foam blaster in action">
+            </div>
+        </section>
+
+        <main class="grid-container">
+            
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-rocket"></i>
+                    <h2>Business Plan: Transforming Bath Time into Playtime</h2>
+                </div>
+            </div>
+            
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-circle-exclamation"></i>
+                    <h2>1. Problem Statement</h2>
+                </div>
+                <p>For millions of parents, bath time is a battlefield. Children resist entering the bathroom, cry when it’s time to wash, and strongly dislike shampoo due to eye irritation, chemical texture, and the disruption of play. This creates stress for parents and turns personal hygiene into a negative experience for kids. Current solutions—cartoon bottles, colorful packaging, and scented formulas—fail because they do not change the core consumption experience.</p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-lightbulb"></i>
+                    <h2>2. The Innovative Solution</h2>
+                </div>
+                <p>We introduce a Foam-Blaster Shampoo: a shampoo bottle redesigned as a playful foam blaster that sprays foam like web strands or bubbles.</p>
+                <ul>
+                    <li>Kids experience shampoo as a game, not a chore.</li>
+                    <li>Bath time transforms into an exciting adventure.</li>
+                    <li>Parents enjoy stress-free routines while children voluntarily engage with hygiene.</li>
+                </ul>
+                <p>This is gamification of hygiene: turning negative demand into positive demand.</p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-chart-pie"></i>
+                    <h2>3. Market Opportunity</h2>
+                </div>
+                 <ul>
+                    <li>Target Market: Families with children aged 3–10.</li>
+                    <li>Global Children’s Personal Care Market: $30+ billion and growing rapidly.</li>
+                    <li>Parents continuously search for products that solve behavioral challenges.</li>
+                    <li>Kids drive purchasing power—if they want it, parents buy it.</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-shield-halved"></i>
+                    <h2>4. Competitive Advantage</h2>
+                </div>
+                <ul>
+                    <li>Minimal production cost: Only the packaging mold changes; shampoo formulation and production lines remain the same.</li>
+                    <li>Maximum impact: A small design change creates a massive transformation in user experience.</li>
+                    <li>Viral marketing: Children demand the product; parents share success stories; brand grows organically.</li>
+                    <li>First-mover advantage: No competitor has successfully shifted bath time from resistance to excitement.</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-sack-dollar"></i>
+                    <h2>5. Revenue Model</h2>
+                </div>
+                <ul>
+                    <li>Product Sales: Premium pricing justified by unique design.</li>
+                    <li>Line Extensions: Multiple characters (heroes, fantasy, animals) to expand collection appeal.</li>
+                    <li>Licensing Opportunities: Collaborations with entertainment brands.</li>
+                    <li>Cross-Selling: Matching body wash, bubble bath, accessories.</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-gears"></i>
+                    <h2>6. Required Resources</h2>
+                </div>
+                <ul>
+                    <li>Financial: Low investment—mainly mold design & packaging innovation.</li>
+                    <li>Human Resources: Product designers, mold engineers, child psychology consultants, marketing creatives.</li>
+                    <li>Technology: Standard shampoo production facilities + new packaging molds.</li>
+                </ul>
+            </div>
+            
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-earth-americas"></i>
+                    <h2>7. Impact</h2>
+                </div>
+                <ul>
+                    <li>For parents: End of daily stress → bath time becomes effortless.</li>
+                    <li>For children: Hygiene transforms into joy, fun, and self-care.</li>
+                    <li>For the brand: Explosive sales growth, strong differentiation, viral adoption, and leadership in the children’s hygiene sector.</li>
+                    <li>For society: Positive hygiene habits built from childhood in a fun and memorable way.</li>
+                </ul>
+            </div>
+            
+            <div class="card reveal">
+                <div class="card-header">
+                    <i class="icon fa-solid fa-eye"></i>
+                    <h2>8. Vision</h2>
+                </div>
+                <p>To revolutionize children’s hygiene by turning negative demand into enthusiastic desire, making bath time the happiest part of the day.</p>
+            </div>
+        </main>
+        
+        <footer class="reveal">
+            <p><strong>Idea Owner:</strong> Nazanin Kavousi</p>
+            <p><strong>Company:</strong> Hasti Arian Tamin</p>
+            <p><strong>Position:</strong> Head of Marketing</p>
+            <p><strong>Date:</strong> October 1, 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // JavaScript for reveal on scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                    // Optional: remove class when it goes out of view to re-trigger animation
+                    // else {
+                    //     entry.target.classList.remove('visible');
+                    // }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
